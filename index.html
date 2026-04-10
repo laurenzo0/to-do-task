@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="A professional, accessible todo card component." />
+  <title>Todo Item Card</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <main class="page-wrapper">
+    <header class="page-header">
+      <h1 class="page-title">To-Do Tasks</h1>
+      <p class="page-subtitle">Manage your daily objectives.</p>
+    </header>
+
+    <!-- TASK CARD -->
+    <article
+      class="todo-card"
+      data-testid="test-todo-card"
+      aria-labelledby="todo-title"
+    >
+      <div class="card-top">
+        <label class="checkbox-wrapper" for="todo-complete">
+          <input
+            id="todo-complete"
+            type="checkbox"
+            class="sr-only"
+            data-testid="test-todo-complete-toggle"
+          />
+          <span class="custom-checkbox" aria-hidden="true">
+            <svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="20 6 9 17 4 12"></polyline>
+            </svg>
+          </span>
+          Done
+        </label>
+
+        <div class="badges">
+          <span
+            class="badge badge-high"
+            data-testid="test-todo-priority"
+            aria-label="High Priority"
+            role="img"
+          >High</span>
+
+          <span
+            class="badge badge-in-progress"
+            data-testid="test-todo-status"
+            aria-label="Status: In Progress"
+            role="img"
+            id="todo-status-badge"
+          >In Progress</span>
+        </div>
+      </div>
+
+      <!-- Title -->
+      <h2
+        id="todo-title"
+        class="todo-title"
+        data-testid="test-todo-title"
+      >Watch the Latest Season of JJK !</h2>
+
+      <!-- Description -->
+      <p
+        class="todo-description"
+        data-testid="test-todo-description"
+      >
+      After waiting for so long, It felt really long, and avoiding spoilers, which
+       was a pain,  All episodes will be complete soon and i must download and watch them!!!
+      </p>
+
+      <div class="due-section">
+        <div class="due-date-row">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+            <line x1="16" y1="2" x2="16" y2="6"></line>
+            <line x1="8" y1="2" x2="8" y2="6"></line>
+            <line x1="3" y1="10" x2="21" y2="10"></line>
+          </svg>
+          <time
+            class="due-date"
+            data-testid="test-todo-due-date"
+            datetime="2026-05-01T18:00:00Z"
+          >Due May 1, 2026</time>
+        </div>
+
+        <div aria-live="polite" aria-atomic="true">
+          <time
+            class="time-remaining"
+            data-testid="test-todo-time-remaining"
+            aria-label="Time remaining"
+            id="time-remaining-display"
+          ></time>
+        </div>
+      </div>
+
+      <ul
+        class="tags-list"
+        data-testid="test-todo-tags"
+        role="list"
+      >
+        <li role="listitem">
+          <span class="tag tag-work" data-testid="test-todo-tag-work">Work</span>
+        </li>
+        <li role="listitem">
+          <span class="tag tag-urgent" data-testid="test-todo-tag-urgent">Urgent</span>
+        </li>
+        <li role="listitem">
+          <span class="tag tag-design">Design</span>
+        </li>
+      </ul>
+
+      <div class="card-actions">
+        <button
+          class="btn btn-edit"
+          data-testid="test-todo-edit-button"
+          aria-label="Edit task"
+          onclick="handleEdit()"
+        >
+          Edit
+        </button>
+
+        <button
+          class="btn btn-delete"
+          data-testid="test-todo-delete-button"
+          aria-label="Delete task"
+          onclick="handleDelete()"
+        >
+          Delete
+        </button>
+      </div>
+    </article>
+  </main>
+
+  <!-- Delete button -->
+  <div id="delete-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden>
+    <div class="modal">
+      <h2 id="modal-title" class="modal-title">Delete Task</h2>
+      <p class="modal-body">Are you sure you want to delete this task? This action cannot be undone.</p>
+      <div class="modal-actions">
+        <button class="btn btn-edit" onclick="closeDeleteModal()">Cancel</button>
+        <button class="btn btn-delete" style="background-color: var(--clr-delete); color: white;" onclick="confirmDelete()">Delete</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
