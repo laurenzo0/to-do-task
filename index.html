@@ -23,40 +23,55 @@
       class="todo-card"
       data-testid="test-todo-card"
       aria-labelledby="todo-title"
+      id="todo-item-card"
     >
-      <div class="card-top">
-        <label class="checkbox-wrapper" for="todo-complete">
-          <input
-            id="todo-complete"
-            type="checkbox"
-            class="sr-only"
-            data-testid="test-todo-complete-toggle"
-          />
-          <span class="custom-checkbox" aria-hidden="true">
-            <svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
-              <polyline points="20 6 9 17 4 12"></polyline>
-            </svg>
-          </span>
-          Done
-        </label>
+      <div id="todo-view-mode" class="todo-view-mode">
+        <div class="card-top">
+          <label class="checkbox-wrapper" for="todo-complete">
+            <input
+              id="todo-complete"
+              type="checkbox"
+              class="sr-only"
+              data-testid="test-todo-complete-toggle"
+            />
+            <span class="custom-checkbox" aria-hidden="true">
+              <svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="20 6 9 17 4 12"></polyline>
+              </svg>
+            </span>
+            Done
+          </label>
 
-        <div class="badges">
-          <span
-            class="badge badge-high"
-            data-testid="test-todo-priority"
-            aria-label="High Priority"
-            role="img"
-          >High</span>
+          <div class="badges">
+            <span
+              class="badge badge-high"
+              data-testid="test-todo-priority-indicator"
+              aria-label="Priority: High"
+              role="img"
+              id="todo-priority-indicator"
+            >High</span>
 
-          <span
-            class="badge badge-in-progress"
-            data-testid="test-todo-status"
-            aria-label="Status: In Progress"
-            role="img"
-            id="todo-status-badge"
-          >In Progress</span>
+            <label for="todo-status-select" class="sr-only">Task Status</label>
+            <select
+              class="status-select select-in-progress"
+              data-testid="test-todo-status-control"
+              id="todo-status-select"
+            >
+              <option value="Pending">Pending</option>
+              <option value="In Progress" selected>In Progress</option>
+              <option value="Done">Done</option>
+            </select>
+            
+            <span
+              class="badge badge-overdue"
+              data-testid="test-todo-overdue-indicator"
+              aria-label="Overdue Task"
+              role="img"
+              id="todo-overdue-badge"
+              style="display: none;"
+            >Overdue</span>
+          </div>
         </div>
-      </div>
 
       <!-- Title -->
       <h2
@@ -65,18 +80,34 @@
         data-testid="test-todo-title"
       >Watch the Latest Season of JJK !</h2>
 
-      <!-- Description -->
-      <p
-        class="todo-description"
-        data-testid="test-todo-description"
-      >
-      After waiting for so long, It felt really long, and avoiding spoilers, which
-       was a pain,  All episodes will be complete soon and i must download and watch them!!!
-      </p>
-
+        <!-- Description -->
+        <div 
+          class="todo-collapsible-section"
+          data-testid="test-todo-collapsible-section"
+          id="todo-description-container"
+        >
+          <p
+            class="todo-description"
+            data-testid="test-todo-description"
+            id="todo-description-text"
+          >
+          After waiting for so long, It felt really long, and avoiding spoilers, which
+           was a pain,  All episodes will be complete soon and i must download and watch them!!!
+          </p>
+        </div>
+        <button 
+          class="btn-expand-toggle" 
+          data-testid="test-todo-expand-toggle"
+          aria-expanded="false"
+          aria-controls="todo-description-container"
+          id="todo-expand-btn"
+          hidden
+        >
+          <span aria-hidden="true">↓</span> Show more
+        </button>
       <div class="due-section">
         <div class="due-date-row">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
             <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
             <line x1="16" y1="2" x2="16" y2="6"></line>
             <line x1="8" y1="2" x2="8" y2="6"></line>
@@ -89,11 +120,15 @@
           >Due May 1, 2026</time>
         </div>
 
-        <div aria-live="polite" aria-atomic="true">
+        <div
+          role="status"
+          aria-live="polite"
+          aria-atomic="true"
+          aria-label="Time remaining"
+        >
           <time
             class="time-remaining"
             data-testid="test-todo-time-remaining"
-            aria-label="Time remaining"
             id="time-remaining-display"
           ></time>
         </div>
@@ -115,37 +150,173 @@
         </li>
       </ul>
 
-      <div class="card-actions">
-        <button
-          class="btn btn-edit"
-          data-testid="test-todo-edit-button"
-          aria-label="Edit task"
-          onclick="handleEdit()"
-        >
-          Edit
-        </button>
+        <div class="card-actions">
+          <button
+            class="btn btn-edit"
+            data-testid="test-todo-edit-button"
+            aria-label="Edit task"
+            onclick="handleEdit()"
+            id="todo-edit-btn"
+          >
+            Edit
+          </button>
 
-        <button
-          class="btn btn-delete"
-          data-testid="test-todo-delete-button"
-          aria-label="Delete task"
-          onclick="handleDelete()"
-        >
-          Delete
-        </button>
-      </div>
+          <button
+            class="btn btn-delete"
+            data-testid="test-todo-delete-button"
+            aria-label="Delete task"
+            onclick="handleDelete()"
+          >
+            Delete
+          </button>
+        </div>
+      </div> <!-- End todo-view-mode -->
+
+      <!-- EDIT MODE -->
+      <form 
+        id="todo-edit-mode" 
+        class="todo-edit-mode"
+        data-testid="test-todo-edit-form" 
+        hidden
+      >
+        <div class="form-group">
+          <label for="edit-title">Title</label>
+          <input 
+            type="text" 
+            id="edit-title" 
+            class="form-control"
+            data-testid="test-todo-edit-title-input" 
+            required 
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="edit-description">Description</label>
+          <textarea 
+            id="edit-description" 
+            class="form-control"
+            data-testid="test-todo-edit-description-input" 
+            rows="3"
+            required
+          ></textarea>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="edit-priority">Priority</label>
+            <select 
+              id="edit-priority" 
+              class="form-control"
+              data-testid="test-todo-edit-priority-select"
+            >
+              <option value="Low">Low</option>
+              <option value="Medium">Medium</option>
+              <option value="High">High</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="edit-due-date">Due Date</label>
+            <input 
+              type="datetime-local" 
+              id="edit-due-date" 
+              class="form-control"
+              data-testid="test-todo-edit-due-date-input" 
+              required
+            />
+          </div>
+        </div>
+
+        <div class="card-actions">
+          <button 
+            type="button" 
+            class="btn btn-edit" 
+            data-testid="test-todo-cancel-button"
+            onclick="handleCancel()"
+          >
+            Cancel
+          </button>
+          <button 
+            type="submit" 
+            class="btn btn-save" 
+            data-testid="test-todo-save-button"
+          >
+            Save
+          </button>
+        </div>
+      </form>
     </article>
   </main>
 
-  <!-- Delete button -->
+  <!-- Delete Confirmation Modal -->
   <div id="delete-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden>
     <div class="modal">
       <h2 id="modal-title" class="modal-title">Delete Task</h2>
       <p class="modal-body">Are you sure you want to delete this task? This action cannot be undone.</p>
       <div class="modal-actions">
         <button class="btn btn-edit" onclick="closeDeleteModal()">Cancel</button>
-        <button class="btn btn-delete" style="background-color: var(--clr-delete); color: white;" onclick="confirmDelete()">Delete</button>
+        <button class="btn btn-delete" style="background-color: var(--clr-delete); color: white;" onclick="confirmDelete()">Yes, Delete</button>
       </div>
+    </div>
+  </div>
+
+  <!-- Add New Task Panel -->
+  <div
+    id="add-task-panel"
+    class="add-task-panel"
+    role="region"
+    aria-labelledby="add-task-heading"
+    hidden
+  >
+    <div class="add-task-inner">
+      <div class="add-task-header">
+        <div class="add-task-icon" aria-hidden="true">✦</div>
+        <h2 id="add-task-heading" class="add-task-title">Add New Task</h2>
+        <p class="add-task-subtitle">What would you like to accomplish next?</p>
+      </div>
+
+      <form id="add-task-form" class="add-task-form" novalidate>
+        <div class="form-group">
+          <label for="new-task-title">Task Title</label>
+          <input
+            type="text"
+            id="new-task-title"
+            class="form-control"
+            placeholder="e.g. Finish the report…"
+            required
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="new-task-description">Description</label>
+          <textarea
+            id="new-task-description"
+            class="form-control"
+            rows="3"
+            placeholder="Add some details…"
+          ></textarea>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="new-task-priority">Priority</label>
+            <select id="new-task-priority" class="form-control">
+              <option value="Low">Low</option>
+              <option value="Medium" selected>Medium</option>
+              <option value="High">High</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="new-task-due">Due Date</label>
+            <input type="datetime-local" id="new-task-due" class="form-control" />
+          </div>
+        </div>
+
+        <div class="add-task-actions">
+          <button type="button" class="btn btn-ghost" onclick="closeAddTaskPanel()">Maybe Later</button>
+          <button type="submit" class="btn btn-primary-add">+ Add Task</button>
+        </div>
+      </form>
     </div>
   </div>
 
